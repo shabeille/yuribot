@@ -3,7 +3,7 @@ import os
 
 
 class StatsManager:
-    def __init__(self, file_path: str):
+    def __init__(self, file_path: str, cleanse: list|tuple|None = None):
         self.file_path = file_path
         self._total_sent = 0
         self._tag_counts: dict[str, int] = {}
@@ -11,6 +11,12 @@ class StatsManager:
         if os.path.exists(self.file_path):
             self.read_file()
             print("loaded stats file!")
+
+            if cleanse:
+                for tag in cleanse:
+                    if tag in self._tag_counts:
+                        print(f'removing "{tag}" blacklisted tag from stats')
+                        self._tag_counts.pop(tag)
 
     def get_posts_sent(self):
         return self._total_sent

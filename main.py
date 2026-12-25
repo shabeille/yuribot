@@ -31,6 +31,12 @@ DEFAULT_BLACKLIST = [
     "pervert",
     "topless",
     "child",
+    "breast_grab",
+    "groping",
+    "bottomless",
+    "underboob",
+    "skirt_lift",
+    "butt_crack",
 ]
 
 STAT_PATH = "stat.json"
@@ -280,7 +286,7 @@ class YuriBotCog(discord.Cog):
 
         self.bot.stats.record_post_sent()
         if tags_list:
-            for tag in set(tags_list):
+            for tag in set([ptag for ptag in tags_list if f'-{ptag}' not in self.bot.browser.default_tags]):
                 self.bot.stats.record_tag_used(tag.strip())
 
         self.bot.post_sent = True
@@ -354,7 +360,7 @@ class YuriBot(discord.Bot):
 
         self.large = large
         self.post_sent = True
-        self.stats = StatsManager(stat_path)
+        self.stats = StatsManager(stat_path, blacklist)
         self.blacklist: list | tuple = blacklist
 
         with open(affirmations_path) as file:
