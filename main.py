@@ -1,10 +1,12 @@
 import argparse
 import asyncio
+import datetime
 import gc
 import html
 import io
 import json
 import os
+import random
 import re
 from random import choice
 
@@ -360,6 +362,34 @@ class YuriBotCog(discord.Cog):
         finally:
             pyplot.close(fix)
             gc.collect()
+
+    @discord.slash_command(
+        name="gayometer",
+        description="Judge how gay a user is (Every user's gayness changes every the day)",
+        integration_types={
+            discord.IntegrationType.guild_install,
+            discord.IntegrationType.user_install,
+        },
+    )
+    @discord.option(
+        name="user",
+        type=discord.SlashCommandOptionType.user,
+        description="The user to judge",
+        required=True
+    )
+    async def gayometer(self, ctx: discord.ApplicationContext, user: discord.Member):
+        # to make a members gayness both constant and variable
+        # we will use a random number to determine their gayness percentage
+        # seeded by the user ID multiplied by the current day in YYYYMMDD format
+        # and yuribot's ID to make it different on each bot
+        seed: int = int(user.id) * int(self.bot.user.id) * int(datetime.date.today().strftime('%Y%m%d'))
+        gen = random.Random(x=seed)
+
+        gayness = gen.random()
+        emoji: str = "" if gayness < 0.7 else "🏳️‍🌈" if gayness < 0.9 else "✨🏳️‍🌈"
+
+        # i love abusing the shit out of python syntax. this is fucking unreadable. i love that. lets keep it this way.
+        await ctx.respond(f"**{user.display_name}** is {emoji}**{round(gayness * 100)}%**{emoji[::-1]} gay today{'!!!' if gayness > 0.5 else '.'}")
 
 
 class YuriBot(discord.Bot):
