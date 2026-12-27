@@ -45,3 +45,14 @@ arguments
 - `-l`: Whether to fill the cache with latest posts instead of random ones
 - `-b [tag1] [tag2] [tag3] ...`: Tags to blacklist from being shown
 - `-d [tag1] [tag2] [tag3] ...`: Tags to include in every request (e.g. "yuri")
+
+clicker
+-
+a custom command - `/clicker`
+
+this command, by default, will either send clicker.mp3 or an onomatopoeia of a click if the file isn't there.
+
+however, if clicker.py exists and it contains a ClickerCog, then yuribot will add that cog to itself
+
+this allows you te create a secret clicker file which lets you uh, send a clicker mp3 sound directly to someone's
+desktop against their will, or other. your choice! i dont judge you freaks

@@ -93,6 +93,14 @@ parser.add_argument(
     default=DEFAULT_TAGS,
 )
 
+parser.add_argument(
+    "-p",
+    "--clicker-path",
+    default="clicker.mp3",
+    type=str,
+    help="Path to file which holds the clicker sound effect"
+)
+
 args = parser.parse_args()
 
 print("meowing...")
@@ -150,6 +158,28 @@ class RepeatView(discord.ui.View):
         await self.cog.send_yuri(
             interaction.followup.send, self.tags_list, interaction.response.defer
         )
+
+class DefaultClickerCog(discord.Cog):
+    def __init__(self, bot: "YuriBot", path: str):
+        self.bot = bot
+        self.path = path
+
+        if not os.path.isfile(self.path):
+            self.path = None
+
+    @discord.slash_command(
+        name="clicker",
+        description="reward!",
+        integration_types={
+            discord.IntegrationType.guild_install,
+            discord.IntegrationType.user_install,
+        }
+    )
+    async def clicker(self, ctx: discord.ApplicationContext):
+        if self.path:
+            await ctx.respond(file=discord.File(self.path))
+        else:
+            await ctx.respond("\\*click!*")
 
 
 class YuriBotCog(discord.Cog):
@@ -376,7 +406,8 @@ class YuriBot(discord.Bot):
             print("clicker present")
             self.add_cog(ClickerCog(self))
         except ImportError:
-            print("secret module not present")
+            print("secret module not present, using default")
+            self.add_cog(DefaultClickerCog(self, args.clicker_path))
 
     async def on_ready(self):
         print(f"{self.user} is ready and online!")
