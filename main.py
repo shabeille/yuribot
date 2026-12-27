@@ -386,10 +386,10 @@ class YuriBotCog(discord.Cog):
         gen = random.Random(x=seed)
 
         gayness = gen.random()
-        emoji: str = "" if gayness < 0.7 else "🏳️‍🌈" if gayness < 0.9 else "✨🏳️‍🌈"
+        emojis: list = [""] if gayness < 0.7 else ["🏳️‍🌈"] if gayness < 0.9 else ["✨", "🏳️‍🌈"]
 
         # i love abusing the shit out of python syntax. this is fucking unreadable. i love that. lets keep it this way.
-        await ctx.respond(f"**{user.display_name}** is {emoji}**{round(gayness * 100)}%**{emoji[::-1]} gay today{'!!!' if gayness > 0.5 else '.'}")
+        await ctx.respond(f"**{user.display_name}** is {''.join(emojis)} **{round(gayness * 100)}%** {''.join(emojis[::-1])} gay today{'!!!' if gayness > 0.5 else '.'}")
 
 
 class YuriBot(discord.Bot):
