@@ -382,14 +382,19 @@ class YuriBotCog(discord.Cog):
         # we will use a random number to determine their gayness percentage
         # seeded by the user ID multiplied by the current day in YYYYMMDD format
         # and yuribot's ID to make it different on each bot
-        seed: int = int(user.id) * int(self.bot.user.id) * int(datetime.date.today().strftime('%Y%m%d'))
+        seed: int = user.id * self.bot.user.id * int(datetime.date.today().strftime('%Y%m%d'))
         gen = random.Random(x=seed)
 
         gayness = gen.random()
         emojis: list = [""] if gayness < 0.7 else ["🏳️‍🌈"] if gayness < 0.9 else ["✨", "🏳️‍🌈"]
 
-        # i love abusing the shit out of python syntax. this is fucking unreadable. i love that. lets keep it this way.
-        await ctx.respond(f"**{user.display_name}** is {''.join(emojis)} **{round(gayness * 100)}%** {''.join(emojis[::-1])} gay today{'!!!' if gayness > 0.5 else '.'}")
+        if gayness < 0.01:
+            await ctx.respond(f"**{user.display_name}** is STRAIGHT today :interrobang: :worried:")
+        elif gayness > 0.99:
+            await ctx.respond(f"**{user.display_name}** is...\n# ✨🏳️‍🌈 _EXTREMELY GAY!!!_ 🏳️‍🌈✨\n-# Specifically, they are {round(gayness*100, 4)}% gay today")
+        else:
+            # i love abusing the shit out of python syntax. this is fucking unreadable. i love that. lets keep it this way.
+            await ctx.respond(f"**{user.display_name}** is {''.join(emojis)} **{round(gayness * 100)}%** {''.join(emojis[::-1])} gay today{'!!!' if gayness > 0.5 else '.'}")
 
 
 class YuriBot(discord.Bot):
