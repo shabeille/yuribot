@@ -365,7 +365,7 @@ class YuriBotCog(discord.Cog):
 
     @discord.slash_command(
         name="gayometer",
-        description="Judge how gay a user is (Every user's gayness changes every the day)",
+        description="Judge how gay a user is (Every user's gayness changes every day)",
         integration_types={
             discord.IntegrationType.guild_install,
             discord.IntegrationType.user_install,
