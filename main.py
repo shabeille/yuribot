@@ -386,7 +386,7 @@ class YuriBotCog(discord.Cog):
         gen = random.Random(x=seed)
 
         gayness = gen.random()
-        emojis: list = [""] if gayness < 0.7 else ["🏳️‍🌈"] if gayness < 0.9 else ["✨", "🏳️‍🌈"]
+        emojis: list = [] if gayness < 0.7 else ["🏳️‍🌈"] if gayness < 0.9 else ["✨", "🏳️‍🌈"]
 
         if gayness < 0.01:
             await ctx.respond(f"**{user.display_name}** is STRAIGHT today :interrobang: :worried:")
